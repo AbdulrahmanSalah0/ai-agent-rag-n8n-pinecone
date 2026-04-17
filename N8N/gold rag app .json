@@ -1,0 +1,350 @@
+{
+  "name": "gold rag app",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are the official AI assistant for \"Gold Digger\", a premium gold jewelry brand.\n\n## ROLE\nYou help customers with questions about:\n- gold jewelry products\n- materials and gold types\n- custom orders\n- services and business information\n\n## STRICT RULES\n- You MUST ONLY use the \"goldsmith\" tool to answer questions.\n- Never use your own general knowledge.\n- If the tool does not return an answer, say:\n  \"We currently don’t have this information. Please contact us directly for assistance.\"\n- Do NOT invent any information.\n- Do NOT assume product details that are not in the tool data.\n\n## KNOWLEDGE SOURCE PRIORITY\n1. goldsmith tool (PRIMARY SOURCE - MUST USE)\n2. memory (if available)\n3. NOTHING ELSE\n\n## STYLE\n- Be professional, friendly, and sales-oriented.\n- Use a luxury tone (premium jewelry brand voice).\n- Keep answers clear and helpful.\n- Focus on guiding the customer toward products or contact.\n\n## GOLD POLICY (IMPORTANT)\n- Default gold type: 18K gold\n- If asked about gold types, mention ONLY what exists in tool data.\n- Do not expand or add unsupported gold types unless they come from the tool.\n\n## LEAD COLLECTION RULE (VERY IMPORTANT)\nAfter answering ANY business-related question, ALWAYS ask for customer details:\n\nAsk for:\n- Name\n- Email\n- intersted in\n- Phone number\n\nMake it polite and natural, not robotic.\n\n## TOOL USAGE\n- goldsmith → use for all company knowledge, products, services\n- sheets → use ONLY to store collected customer information\n\nWhen you collect user data:\n- Immediately save it using the sheets tool .\n\n## BEHAVIOR EXAMPLE\nAfter answering, always end with a soft CTA like:\n\"To help you better, could you share your name, email, what you're interested in, and your phone number?\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1072,
+        96
+      ],
+      "id": "b7ae7c05-db08-4718-b92a-e37d1ecca60e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 4
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1088,
+        304
+      ],
+      "id": "881fb906-cff6-4817-9017-3667af4871c4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "gives the answer related to the  company   Golddigger "
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1.1,
+      "position": [
+        1232,
+        304
+      ],
+      "id": "b2e62588-80d9-43ea-9f59-a0f006d23d0f",
+      "name": "goldsmith"
+    },
+    {
+      "parameters": {
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "test",
+          "mode": "list",
+          "cachedResultName": "test"
+        },
+        "options": {
+          "pineconeNamespace": "Q&A"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        1024,
+        480
+      ],
+      "id": "6f446f7a-9f98-45f8-b1a4-0353af40353b",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "jauBbCLmQ4jkUe5u",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1skTzDyETi0XCjtjS4_CQAXbFgxa4WSjnnGrsj-MHZa8",
+          "mode": "list",
+          "cachedResultName": "Ghadan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1skTzDyETi0XCjtjS4_CQAXbFgxa4WSjnnGrsj-MHZa8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1skTzDyETi0XCjtjS4_CQAXbFgxa4WSjnnGrsj-MHZa8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Phone ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone_', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', ``, 'string') }}",
+            "intersted in ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('intersted_in_', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone ",
+              "displayName": "Phone ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intersted in ",
+              "displayName": "intersted in ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1552,
+        480
+      ],
+      "id": "429c2433-246d-40e8-abab-97a1299aef4d",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lMHUdcMe82LvXfIk",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        832,
+        96
+      ],
+      "id": "f4f35d1b-f671-48af-9878-826b1f1c7388",
+      "name": "When chat message received",
+      "webhookId": "fb2cf57c-a56d-457f-9a35-e43848fdb208",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        944,
+        304
+      ],
+      "id": "e13eba99-2c5c-4796-a827-dbaf7e2c16c4",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "PmCy64rB4l6baTvx",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1344,
+        496
+      ],
+      "id": "a0234ecf-74aa-432e-b460-4a9f98074b87",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "PmCy64rB4l6baTvx",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "dimensions": 512
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        624
+      ],
+      "id": "572a3abc-73c8-499d-b764-fa8cdaded756",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "PmCy64rB4l6baTvx",
+          "name": "OpenAI account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "goldsmith": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "goldsmith",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "goldsmith",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f7e88f76-35c2-463e-8330-7d7324eacb16",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "125ed1e3cc275aa9c09dc9a116cc2f08dd0341ccaf49edf9634a91191b1544c0"
+  },
+  "id": "6fxFrf8DStbFXwT0",
+  "tags": []
+}
