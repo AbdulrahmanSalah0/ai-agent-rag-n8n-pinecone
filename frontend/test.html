@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold Digger Jewelry</title>
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+  <style>
+      :root {
+  /* Colors */
+  --chat--color--primary: #d4af37; /* ذهبي */
+  --chat--color--primary-shade-50: #c99f2f;
+  --chat--color--primary--shade-100: #b38b22;
+  --chat--color--secondary: #ffd700; /* أصفر لامع */
+  --chat--color-secondary-shade-50: #e6c200;
+  --chat--color-white: #fff;
+  --chat--color-light: #1a1a1a; /* خلفية دارك */
+  --chat--color-light-shade-50: #2b2b2b;
+  --chat--color-light-shade-100: #3c3c3c;
+  --chat--color-medium: #555555;
+  --chat--color-dark: #000;
+  --chat--color-disabled: #777;
+  --chat--color-typing: #f0d36d;
+
+  /* Base Layout */
+  --chat--spacing: 1rem;
+  --chat--border-radius: 0.5rem;
+  --chat--transition-duration: 0.2s;
+  --chat--font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+
+  /* Window Dimensions */
+  --chat--window--width: 400px;
+  --chat--window--height: 600px;
+  --chat--window--bottom: var(--chat--spacing);
+  --chat--window--right: var(--chat--spacing);
+  --chat--window--z-index: 9999;
+  --chat--window--border: 1px solid #444;
+  --chat--window--border-radius: var(--chat--border-radius);
+  --chat--window--margin-bottom: var(--chat--spacing);
+
+  /* Header Styles */
+  --chat--header-height: auto;
+  --chat--header--padding: var(--chat--spacing);
+  --chat--header--background: #111;
+  --chat--header--color: var(--chat--color--primary);
+  --chat--heading--font-size: 2em;
+  --chat--subtitle--font-size: 1em;
+  --chat--subtitle--line-height: 1.8;
+
+  /* Message Styles */
+  --chat--message--font-size: 1rem;
+  --chat--message--padding: var(--chat--spacing);
+  --chat--message--border-radius: var(--chat--border-radius);
+  --chat--message-line-height: 1.5;
+  --chat--message--margin-bottom: var(--chat--spacing);
+  --chat--message--bot--background: #2b2b2b;
+  --chat--message--bot--color: var(--chat--color-white);
+  --chat--message--bot--border: none;
+  --chat--message--user--background: var(--chat--color--primary);
+  --chat--message--user--color: var(--chat--color-dark);
+  --chat--message--user--border: none;
+  --chat--messages-list--padding: var(--chat--spacing);
+
+  /* Toggle Button */
+  --chat--toggle--size: 100px; /* حجم أيقونة الشات كبير */
+  --chat--toggle--width: var(--chat--toggle--size);
+  --chat--toggle--height: var(--chat--toggle--size);
+  --chat--toggle--border-radius: 50%;
+  --chat--toggle--background: var(--chat--color--primary);
+  --chat--toggle--hover--background: var(--chat--color--primary-shade-50);
+  --chat--toggle--active--background: var(--chat--color--primary--shade-100);
+  --chat--toggle--color: var(--chat--color-white);
+
+  /* Input Area */
+  --chat--textarea--height: 50px;
+  --chat--textarea--max-height: 30rem;
+  --chat--input--font-size: 1rem;
+  --chat--input--border: 0;
+  --chat--input--border-radius: 0.25rem;
+  --chat--input--padding: 0.8rem;
+  --chat--input--background: #2b2b2b;
+  --chat--input--text-color: var(--chat--color-white);
+  --chat--input--line-height: 1.5;
+  --chat--input--placeholder--font-size: var(--chat--input--font-size);
+
+  /* Button Styles */
+  --chat--button--padding: 0.5rem 1rem;
+  --chat--button--border-radius: var(--chat--border-radius);
+  --chat--button--font-size: 1rem;
+  --chat--button--color--primary: var(--chat--color-dark);
+  --chat--button--background--primary: var(--chat--color--secondary);
+  --chat--button--color--primary--hover: var(--chat--color-dark);
+  --chat--button--background--primary--hover: #ffd11a;
+
+  /* Body and Footer */
+  --chat--body--background: #1a1a1a;
+  --chat--footer--background: #1a1a1a;
+  --chat--footer--color: var(--chat--color-white);
+}
+
+/* Optional: تضييق الرسائل */
+.chat-message {
+  max-width: 50%;
+}
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: #000;
+      border-bottom: 2px solid #d4af37;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #d4af37;
+    }
+
+    .nav-links a {
+      margin-left: 25px;
+      font-weight: 500;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #d4af37;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      color: #d4af37;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #ccc;
+    }
+
+    .hero .btn {
+      margin-top: 25px;
+      padding: 12px 28px;
+      background-color: #d4af37;
+      color: #000;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .hero .btn:hover {
+      background-color: #b8962e;
+    }
+
+    /* About Section */
+    .about {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .about h2 {
+      font-size: 36px;
+      color: #d4af37;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #ccc;
+      font-size: 16px;
+    }
+
+    /* Products Section */
+    .products {
+      padding: 80px 20px;
+      text-align: center;
+      background-color: #1a1a1a;
+    }
+
+    .products h2 {
+      font-size: 36px;
+      color: #d4af37;
+      margin-bottom: 40px;
+    }
+
+    .product-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #0f0f0f;
+      padding: 25px;
+      border-radius: 12px;
+      width: 250px;
+      border: 2px solid #2a2a2a;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #d4af37;
+    }
+
+    .card h3 {
+      color: #d4af37;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 30px 20px;
+      text-align: center;
+      border-top: 2px solid #2a2a2a;
+      color: #777;
+      background-color: #000;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+
+      .nav-links {
+        margin-top: 10px;
+      }
+
+      .product-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Gold Digger</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Luxury Gold Jewelry</h1>
+    <p>Crafting timeless elegance with premium gold designs for weddings, special events, and everyday luxury.</p>
+    <a href="#products" class="btn">Explore Collection</a>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>Gold Digger is a premier goldsmith company specializing in high-quality handcrafted gold jewelry. 
+    Our mission is to deliver exquisite designs, impeccable craftsmanship, and personalized service to every client.</p>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products" id="products">
+    <h2>Our Collection</h2>
+    <div class="product-container">
+      <div class="card">
+        <h3>Wedding Rings</h3>
+        <p>Elegant gold rings for your special day, crafted with attention to detail and love.</p>
+      </div>
+      <div class="card">
+        <h3>Gold Necklaces</h3>
+        <p>Handmade gold necklaces combining modern design and timeless elegance.</p>
+      </div>
+      <div class="card">
+        <h3>Bracelets</h3>
+        <p>Luxurious bracelets for every occasion, designed for comfort and style.</p>
+      </div>
+      <div class="card">
+        <h3>Engagement Rings</h3>
+        <p>Exquisite engagement rings that symbolize eternal love and commitment.</p>
+      </div>
+      <div class="card">
+        <h3>Earrings</h3>
+        <p>Beautiful gold earrings to complement any outfit with elegance and charm.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    © 2026 Gold Digger. All rights reserved.
+  </footer>
+
+</body>
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+createChat({
+  // رابط الـ webhook الخاص بـ n8n
+  webhookUrl: 'رابط الـ webhook الخاص بـ n8n', 
+
+  // إعدادات الـ webhook
+  webhookConfig: {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    }
+  },
+
+  // المكان اللي هيظهر فيه الشات على الصفحة
+  target: '#n8n-chat',
+
+  // وضع الشات (نافذة)
+  mode: 'window',
+
+  // معرف عناصر الإدخال والجلسة
+  chatInputKey: 'chatInput',
+  chatSessionKey: 'sessionId',
+
+  // تحميل المحادثة السابقة لو موجودة
+  loadPreviousSession: true,
+
+  // أي بيانات ميتاداتا إضافية
+  metadata: {},
+
+  // شاشة الترحيب
+  showWelcomeScreen: true,
+
+  // اللغة الافتراضية
+  defaultLanguage: 'en',
+
+  // الرسائل الأولية عند بدء الشات
+  initialMessages: [
+    'Welcome to Gold Digger Jewelry! 👋',
+    'We craft exquisite gold jewelry and provide expert advice. How can we help you today?'
+  ],
+
+  // إعدادات الترجمة والـ i18n
+  i18n: {
+    en: {
+      title: 'Gold Digger Jewelry 💎',
+      subtitle: "Chat with us for product info, custom orders, or appointments.",
+      footer: 'We are here 24/7 to assist you.',
+      getStarted: 'Start New Chat',
+      inputPlaceholder: 'Type your question or request here...',
+    },
+  },
+
+  // تفعيل أو تعطيل البث المباشر للردود
+  enableStreaming: false,
+});
+</script>
+</html>
