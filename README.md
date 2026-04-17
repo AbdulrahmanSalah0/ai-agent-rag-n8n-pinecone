@@ -104,18 +104,19 @@ AI-powered lead generation system
 
 ## 📁 Project Structure
 
-
 ├── N8N/
-│ └── Goldsmith to Pinecone.json
+│   ├── Goldsmith-to-Pinecone.json
+│   └── gold-rag-app.json
 │
 ├── data/
-│ └── Q & A Gold.txt
+│   ├── Q&A-Gold.txt
+│   └── product-details.txt
 │
 ├── frontend/
-│ └── test.html
+│   └── test.html
 │
 ├── assets/
-│ └── (Demo Video / Screenshots)
+│   └── demo-video.mp4 (or screenshots/)
 │
 └── README.md
 
